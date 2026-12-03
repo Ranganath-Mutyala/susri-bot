@@ -14,6 +14,7 @@ import { landingPages } from "./content/landing";
 import { articles } from "./content/articles";
 import { batch1OfferLinks } from "./content/articles-batch1";
 import { batch2OfferLinks } from "./content/articles-batch2";
+import { batch3OfferLinks } from "./content/articles-batch3";
 
 const prisma = new PrismaClient();
 const force = process.env.SEED_FORCE === "1";
@@ -54,7 +55,7 @@ async function main() {
   for (const o of batch1OfferLinks) {
     await prisma.offerLink.upsert({ where: { key: o.key }, update: {}, create: { ...o, network: "MyLead" } });
   }
-  for (const o of batch2OfferLinks) {
+  for (const o of [...batch2OfferLinks, ...batch3OfferLinks]) {
     await prisma.offerLink.upsert({ where: { key: o.key }, update: {}, create: o });
   }
 
