@@ -1,5 +1,6 @@
 import { aiVpnArticles } from "./articles-ai-vpn";
 import { batch1Articles } from "./articles-batch1";
+import { batch2Articles } from "./articles-batch2";
 
 // Six starter editorial articles (two per niche). They are educational guides
 // with internal links to each other and to the offer landing pages.
@@ -571,4 +572,5 @@ Gather accurate details, match coverage across every quote, check the insurer's 
   },
   ...aiVpnArticles,
   ...batch1Articles,
+  ...batch2Articles,
 ].map((a) => ({ ...a, ...AUTHOR, status: "published" }));

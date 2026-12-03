@@ -13,6 +13,7 @@ import { pages, SITE_NAME } from "./content/pages";
 import { landingPages } from "./content/landing";
 import { articles } from "./content/articles";
 import { batch1OfferLinks } from "./content/articles-batch1";
+import { batch2OfferLinks } from "./content/articles-batch2";
 
 const prisma = new PrismaClient();
 const force = process.env.SEED_FORCE === "1";
@@ -52,6 +53,9 @@ async function main() {
   // Offer link placeholders (URLs are pasted later in Admin → Offer Links; never overwritten here).
   for (const o of batch1OfferLinks) {
     await prisma.offerLink.upsert({ where: { key: o.key }, update: {}, create: { ...o, network: "MyLead" } });
+  }
+  for (const o of batch2OfferLinks) {
+    await prisma.offerLink.upsert({ where: { key: o.key }, update: {}, create: o });
   }
 
   const counts = await Promise.all([prisma.page.count(), prisma.landingPage.count(), prisma.article.count()]);
